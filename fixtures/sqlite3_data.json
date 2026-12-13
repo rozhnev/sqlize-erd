@@ -1,0 +1,262 @@
+{
+ "sql_version": "sqlite3_data",
+ "tables": {
+  "contact": [
+   {
+    "name": "left",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "right",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "department": [
+   {
+    "name": "ident",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "building",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "experiment": [
+   {
+    "name": "ident",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "kind",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "started",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "ended",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "invalidated": [
+   {
+    "name": "plate",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "staff",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "invalidate_date",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "little_penguins": [
+   {
+    "name": "species",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "island",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "bill_length_mm",
+    "type": "REAL",
+    "pk": false
+   },
+   {
+    "name": "bill_depth_mm",
+    "type": "REAL",
+    "pk": false
+   },
+   {
+    "name": "flipper_length_mm",
+    "type": "REAL",
+    "pk": false
+   },
+   {
+    "name": "body_mass_g",
+    "type": "REAL",
+    "pk": false
+   },
+   {
+    "name": "sex",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "machine": [
+   {
+    "name": "ident",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "details",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "penguins": [
+   {
+    "name": "species",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "island",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "bill_length_mm",
+    "type": "REAL",
+    "pk": false
+   },
+   {
+    "name": "bill_depth_mm",
+    "type": "REAL",
+    "pk": false
+   },
+   {
+    "name": "flipper_length_mm",
+    "type": "REAL",
+    "pk": false
+   },
+   {
+    "name": "body_mass_g",
+    "type": "REAL",
+    "pk": false
+   },
+   {
+    "name": "sex",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "performed": [
+   {
+    "name": "staff",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "experiment",
+    "type": "INTEGER",
+    "pk": false
+   }
+  ],
+  "person": [
+   {
+    "name": "ident",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "personal": [
+   {
+    "name": "ident",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "details",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "plate": [
+   {
+    "name": "ident",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "experiment",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "upload_date",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "filename",
+    "type": "TEXT",
+    "pk": false
+   }
+  ],
+  "staff": [
+   {
+    "name": "ident",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "personal",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "family",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "dept",
+    "type": "TEXT",
+    "pk": false
+   },
+   {
+    "name": "age",
+    "type": "INTEGER",
+    "pk": false
+   }
+  ],
+  "usage": [
+   {
+    "name": "ident",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "log",
+    "type": "TEXT",
+    "pk": false
+   }
+  ]
+ },
+ "foreign_keys": []
+}

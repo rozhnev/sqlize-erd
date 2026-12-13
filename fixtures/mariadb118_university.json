@@ -1,0 +1,837 @@
+{
+ "sql_version": "mariadb118_university",
+ "tables": {
+  "departments": [
+   {
+    "name": "department_id",
+    "type": "tinyint(3) unsigned",
+    "pk": true
+   },
+   {
+    "name": "parent_id",
+    "type": "tinyint(3) unsigned",
+    "pk": false
+   },
+   {
+    "name": "code",
+    "type": "char(10)",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "varchar(100)",
+    "pk": false
+   },
+   {
+    "name": "level",
+    "type": "tinyint(3) unsigned",
+    "pk": false
+   },
+   {
+    "name": "head_faculty_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "established",
+    "type": "year(4)",
+    "pk": false
+   }
+  ],
+  "sections": [
+   {
+    "name": "section_id",
+    "type": "int(10) unsigned",
+    "pk": true
+   },
+   {
+    "name": "course_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "semester_id",
+    "type": "tinyint(3) unsigned",
+    "pk": false
+   },
+   {
+    "name": "faculty_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "room_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "section_number",
+    "type": "tinyint(3) unsigned",
+    "pk": false
+   },
+   {
+    "name": "delivery",
+    "type": "enum('in-person','online','hybrid')",
+    "pk": false
+   },
+   {
+    "name": "max_capacity",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "status",
+    "type": "enum('open','closed','cancelled','completed')",
+    "pk": false
+   },
+   {
+    "name": "schedule",
+    "type": "longtext",
+    "pk": false
+   }
+  ],
+  "faculty": [
+   {
+    "name": "faculty_id",
+    "type": "smallint(5) unsigned",
+    "pk": true
+   },
+   {
+    "name": "department_id",
+    "type": "tinyint(3) unsigned",
+    "pk": false
+   },
+   {
+    "name": "first_name",
+    "type": "varchar(50)",
+    "pk": false
+   },
+   {
+    "name": "last_name",
+    "type": "varchar(50)",
+    "pk": false
+   },
+   {
+    "name": "email",
+    "type": "varchar(100)",
+    "pk": false
+   },
+   {
+    "name": "phone",
+    "type": "varchar(20)",
+    "pk": false
+   },
+   {
+    "name": "rank",
+    "type": "enum('Instructor','Assistant Professor','Associate Professor','Professor','Emeritus')",
+    "pk": false
+   },
+   {
+    "name": "hire_date",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "office",
+    "type": "varchar(50)",
+    "pk": false
+   },
+   {
+    "name": "office_hours",
+    "type": "longtext",
+    "pk": false
+   },
+   {
+    "name": "bio",
+    "type": "text",
+    "pk": false
+   },
+   {
+    "name": "is_active",
+    "type": "tinyint(1)",
+    "pk": false
+   }
+  ],
+  "project_members": [
+   {
+    "name": "member_id",
+    "type": "int(10) unsigned",
+    "pk": true
+   },
+   {
+    "name": "project_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "faculty_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "student_id",
+    "type": "int(10) unsigned",
+    "pk": false
+   },
+   {
+    "name": "role",
+    "type": "enum('Principal Investigator','Co-Investigator','Research Assistant','Graduate Student','Undergraduate Student')",
+    "pk": false
+   },
+   {
+    "name": "joined_date",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "left_date",
+    "type": "date",
+    "pk": false
+   }
+  ],
+  "rooms": [
+   {
+    "name": "room_id",
+    "type": "smallint(5) unsigned",
+    "pk": true
+   },
+   {
+    "name": "building",
+    "type": "varchar(60)",
+    "pk": false
+   },
+   {
+    "name": "room_number",
+    "type": "varchar(10)",
+    "pk": false
+   },
+   {
+    "name": "capacity",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "room_type",
+    "type": "enum('lecture','seminar','lab','computer_lab','online')",
+    "pk": false
+   },
+   {
+    "name": "has_projector",
+    "type": "tinyint(1)",
+    "pk": false
+   },
+   {
+    "name": "has_video",
+    "type": "tinyint(1)",
+    "pk": false
+   }
+  ],
+  "semesters": [
+   {
+    "name": "semester_id",
+    "type": "tinyint(3) unsigned",
+    "pk": true
+   },
+   {
+    "name": "term",
+    "type": "enum('Fall','Spring','Summer')",
+    "pk": false
+   },
+   {
+    "name": "academic_year",
+    "type": "year(4)",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "varchar(20)",
+    "pk": false
+   },
+   {
+    "name": "start_date",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "end_date",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "enroll_deadline",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "is_active",
+    "type": "tinyint(1)",
+    "pk": false
+   }
+  ],
+  "enrollments": [
+   {
+    "name": "enrollment_id",
+    "type": "int(10) unsigned",
+    "pk": true
+   },
+   {
+    "name": "student_id",
+    "type": "int(10) unsigned",
+    "pk": false
+   },
+   {
+    "name": "section_id",
+    "type": "int(10) unsigned",
+    "pk": false
+   },
+   {
+    "name": "enrolled_at",
+    "type": "timestamp",
+    "pk": false
+   },
+   {
+    "name": "status",
+    "type": "enum('enrolled','dropped','completed','failed','incomplete')",
+    "pk": false
+   },
+   {
+    "name": "final_grade",
+    "type": "char(2)",
+    "pk": false
+   },
+   {
+    "name": "final_score",
+    "type": "decimal(5,2)",
+    "pk": false
+   }
+  ],
+  "grade_events": [
+   {
+    "name": "event_id",
+    "type": "bigint(20) unsigned",
+    "pk": true
+   },
+   {
+    "name": "enrollment_id",
+    "type": "int(10) unsigned",
+    "pk": false
+   },
+   {
+    "name": "item_name",
+    "type": "varchar(100)",
+    "pk": false
+   },
+   {
+    "name": "item_type",
+    "type": "enum('assignment','quiz','midterm','final','project','participation','lab')",
+    "pk": false
+   },
+   {
+    "name": "score",
+    "type": "decimal(6,2)",
+    "pk": false
+   },
+   {
+    "name": "max_score",
+    "type": "decimal(6,2)",
+    "pk": false
+   },
+   {
+    "name": "weight",
+    "type": "decimal(5,4)",
+    "pk": false
+   },
+   {
+    "name": "graded_at",
+    "type": "datetime",
+    "pk": false
+   },
+   {
+    "name": "grader_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "feedback",
+    "type": "text",
+    "pk": false
+   }
+  ],
+  "publications": [
+   {
+    "name": "publication_id",
+    "type": "int(10) unsigned",
+    "pk": true
+   },
+   {
+    "name": "project_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "title",
+    "type": "varchar(300)",
+    "pk": false
+   },
+   {
+    "name": "abstract",
+    "type": "mediumtext",
+    "pk": false
+   },
+   {
+    "name": "pub_year",
+    "type": "year(4)",
+    "pk": false
+   },
+   {
+    "name": "venue",
+    "type": "varchar(200)",
+    "pk": false
+   },
+   {
+    "name": "doi",
+    "type": "varchar(100)",
+    "pk": false
+   },
+   {
+    "name": "keywords",
+    "type": "set('AI','ML','Data Science','Networking','Security','Algorithms','Databases','HCI','Theory','Bioinformatics','Systems','Mathematics','Physics','Chemistry','Biology')",
+    "pk": false
+   },
+   {
+    "name": "citation_count",
+    "type": "int(10) unsigned",
+    "pk": false
+   }
+  ],
+  "course_prerequisites": [
+   {
+    "name": "course_id",
+    "type": "smallint(5) unsigned",
+    "pk": true
+   },
+   {
+    "name": "prerequisite_id",
+    "type": "smallint(5) unsigned",
+    "pk": true
+   },
+   {
+    "name": "is_mandatory",
+    "type": "tinyint(1)",
+    "pk": false
+   }
+  ],
+  "student_scholarships": [
+   {
+    "name": "award_id",
+    "type": "int(10) unsigned",
+    "pk": true
+   },
+   {
+    "name": "student_id",
+    "type": "int(10) unsigned",
+    "pk": false
+   },
+   {
+    "name": "scholarship_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "awarded_date",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "expires_date",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "amount_awarded",
+    "type": "decimal(10,2)",
+    "pk": false
+   },
+   {
+    "name": "notes",
+    "type": "text",
+    "pk": false
+   }
+  ],
+  "students": [
+   {
+    "name": "student_id",
+    "type": "int(10) unsigned",
+    "pk": true
+   },
+   {
+    "name": "department_id",
+    "type": "tinyint(3) unsigned",
+    "pk": false
+   },
+   {
+    "name": "student_number",
+    "type": "char(10)",
+    "pk": false
+   },
+   {
+    "name": "first_name",
+    "type": "varchar(50)",
+    "pk": false
+   },
+   {
+    "name": "last_name",
+    "type": "varchar(50)",
+    "pk": false
+   },
+   {
+    "name": "email",
+    "type": "varchar(100)",
+    "pk": false
+   },
+   {
+    "name": "date_of_birth",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "gender",
+    "type": "enum('M','F','NB','Other','Prefer not to say')",
+    "pk": false
+   },
+   {
+    "name": "enrollment_date",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "expected_grad",
+    "type": "year(4)",
+    "pk": false
+   },
+   {
+    "name": "status",
+    "type": "enum('active','inactive','graduated','suspended','withdrawn')",
+    "pk": false
+   },
+   {
+    "name": "gpa",
+    "type": "decimal(4,3)",
+    "pk": false
+   },
+   {
+    "name": "contacts",
+    "type": "longtext",
+    "pk": false
+   }
+  ],
+  "research_projects": [
+   {
+    "name": "project_id",
+    "type": "smallint(5) unsigned",
+    "pk": true
+   },
+   {
+    "name": "department_id",
+    "type": "tinyint(3) unsigned",
+    "pk": false
+   },
+   {
+    "name": "lead_faculty_id",
+    "type": "smallint(5) unsigned",
+    "pk": false
+   },
+   {
+    "name": "title",
+    "type": "varchar(200)",
+    "pk": false
+   },
+   {
+    "name": "abstract",
+    "type": "text",
+    "pk": false
+   },
+   {
+    "name": "start_date",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "end_date",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "status",
+    "type": "enum('proposed','active','completed','cancelled')",
+    "pk": false
+   },
+   {
+    "name": "funding",
+    "type": "longtext",
+    "pk": false
+   }
+  ],
+  "courses": [
+   {
+    "name": "course_id",
+    "type": "smallint(5) unsigned",
+    "pk": true
+   },
+   {
+    "name": "department_id",
+    "type": "tinyint(3) unsigned",
+    "pk": false
+   },
+   {
+    "name": "code",
+    "type": "char(10)",
+    "pk": false
+   },
+   {
+    "name": "title",
+    "type": "varchar(150)",
+    "pk": false
+   },
+   {
+    "name": "credits",
+    "type": "tinyint(3) unsigned",
+    "pk": false
+   },
+   {
+    "name": "level",
+    "type": "enum('undergraduate','graduate','doctoral')",
+    "pk": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "pk": false
+   },
+   {
+    "name": "is_active",
+    "type": "tinyint(1)",
+    "pk": false
+   },
+   {
+    "name": "embedding",
+    "type": "vector(1536)",
+    "pk": false
+   }
+  ],
+  "audit_log": [
+   {
+    "name": "log_id",
+    "type": "bigint(20) unsigned",
+    "pk": true
+   },
+   {
+    "name": "table_name",
+    "type": "varchar(64)",
+    "pk": false
+   },
+   {
+    "name": "record_id",
+    "type": "bigint(20) unsigned",
+    "pk": false
+   },
+   {
+    "name": "action",
+    "type": "enum('INSERT','UPDATE','DELETE')",
+    "pk": false
+   },
+   {
+    "name": "changed_at",
+    "type": "timestamp",
+    "pk": false
+   },
+   {
+    "name": "changed_by",
+    "type": "varchar(100)",
+    "pk": false
+   },
+   {
+    "name": "old_values",
+    "type": "longtext",
+    "pk": false
+   },
+   {
+    "name": "new_values",
+    "type": "longtext",
+    "pk": false
+   }
+  ],
+  "scholarships": [
+   {
+    "name": "scholarship_id",
+    "type": "smallint(5) unsigned",
+    "pk": true
+   },
+   {
+    "name": "name",
+    "type": "varchar(150)",
+    "pk": false
+   },
+   {
+    "name": "amount",
+    "type": "decimal(10,2)",
+    "pk": false
+   },
+   {
+    "name": "frequency",
+    "type": "enum('one-time','annual','per-semester')",
+    "pk": false
+   },
+   {
+    "name": "eligibility",
+    "type": "longtext",
+    "pk": false
+   },
+   {
+    "name": "is_active",
+    "type": "tinyint(1)",
+    "pk": false
+   }
+  ]
+ },
+ "foreign_keys": [
+  {
+   "table": "courses",
+   "column": "department_id",
+   "ref_table": "departments",
+   "ref_column": "department_id"
+  },
+  {
+   "table": "course_prerequisites",
+   "column": "prerequisite_id",
+   "ref_table": "courses",
+   "ref_column": "course_id"
+  },
+  {
+   "table": "course_prerequisites",
+   "column": "course_id",
+   "ref_table": "courses",
+   "ref_column": "course_id"
+  },
+  {
+   "table": "departments",
+   "column": "head_faculty_id",
+   "ref_table": "faculty",
+   "ref_column": "faculty_id"
+  },
+  {
+   "table": "departments",
+   "column": "parent_id",
+   "ref_table": "departments",
+   "ref_column": "department_id"
+  },
+  {
+   "table": "enrollments",
+   "column": "student_id",
+   "ref_table": "students",
+   "ref_column": "student_id"
+  },
+  {
+   "table": "enrollments",
+   "column": "section_id",
+   "ref_table": "sections",
+   "ref_column": "section_id"
+  },
+  {
+   "table": "faculty",
+   "column": "department_id",
+   "ref_table": "departments",
+   "ref_column": "department_id"
+  },
+  {
+   "table": "grade_events",
+   "column": "grader_id",
+   "ref_table": "faculty",
+   "ref_column": "faculty_id"
+  },
+  {
+   "table": "grade_events",
+   "column": "enrollment_id",
+   "ref_table": "enrollments",
+   "ref_column": "enrollment_id"
+  },
+  {
+   "table": "project_members",
+   "column": "faculty_id",
+   "ref_table": "faculty",
+   "ref_column": "faculty_id"
+  },
+  {
+   "table": "project_members",
+   "column": "student_id",
+   "ref_table": "students",
+   "ref_column": "student_id"
+  },
+  {
+   "table": "project_members",
+   "column": "project_id",
+   "ref_table": "research_projects",
+   "ref_column": "project_id"
+  },
+  {
+   "table": "publications",
+   "column": "project_id",
+   "ref_table": "research_projects",
+   "ref_column": "project_id"
+  },
+  {
+   "table": "research_projects",
+   "column": "department_id",
+   "ref_table": "departments",
+   "ref_column": "department_id"
+  },
+  {
+   "table": "research_projects",
+   "column": "lead_faculty_id",
+   "ref_table": "faculty",
+   "ref_column": "faculty_id"
+  },
+  {
+   "table": "sections",
+   "column": "faculty_id",
+   "ref_table": "faculty",
+   "ref_column": "faculty_id"
+  },
+  {
+   "table": "sections",
+   "column": "semester_id",
+   "ref_table": "semesters",
+   "ref_column": "semester_id"
+  },
+  {
+   "table": "sections",
+   "column": "course_id",
+   "ref_table": "courses",
+   "ref_column": "course_id"
+  },
+  {
+   "table": "sections",
+   "column": "room_id",
+   "ref_table": "rooms",
+   "ref_column": "room_id"
+  },
+  {
+   "table": "students",
+   "column": "department_id",
+   "ref_table": "departments",
+   "ref_column": "department_id"
+  },
+  {
+   "table": "student_scholarships",
+   "column": "scholarship_id",
+   "ref_table": "scholarships",
+   "ref_column": "scholarship_id"
+  },
+  {
+   "table": "student_scholarships",
+   "column": "student_id",
+   "ref_table": "students",
+   "ref_column": "student_id"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sqlize-erd demo</title>
+  <link rel="stylesheet" href="../src/theme.css">
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; display: grid; grid-template-rows: auto 1fr; height: 100vh; background: #eef1f5; color: #1f2328; }
+    body.dark { background: #121212; color: #e6e6e6; }
+    header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #8884; }
+    header h1 { font-size: 16px; margin: 0 8px 0 0; }
+    select, button, textarea { font: inherit; }
+    #warnings { font-size: 13px; color: #b35900; }
+    #paste { display: none; grid-column: 1 / -1; }
+    #paste.open { display: grid; gap: 6px; padding: 0 16px 10px; }
+    #paste textarea { height: 160px; font-family: ui-monospace, monospace; font-size: 12px; }
+    #erd { min-height: 0; }
+    #hint { font-size: 12px; opacity: 0.7; }
+    #error { color: #e60000; padding: 16px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>sqlize-erd</h1>
+    <label>Sample <select id="sample"></select></label>
+    <button id="pasteBtn" type="button">Paste JSON…</button>
+    <label><input type="checkbox" id="dark"> Dark</label>
+    <label><input type="checkbox" id="types" checked> Types</label>
+    <input id="find" list="tableNames" placeholder="Find table…" size="14">
+    <datalist id="tableNames"></datalist>
+    <button id="svgBtn" type="button">Export SVG</button>
+    <button id="pngBtn" type="button">Export PNG</button>
+    <span id="stats"></span>
+    <span id="zoom"></span>
+    <span id="warnings"></span>
+    <span id="hint">Wheel: zoom · drag background: pan · drag table: move · click table: highlight · 0: fit</span>
+  </header>
+  <div id="paste">
+    <textarea id="json" spellcheck="false" placeholder='{"tables": {...}, "foreign_keys": [...]}'></textarea>
+    <div><button id="drawBtn" type="button">Draw</button></div>
+  </div>
+  <div id="erd"></div>
+  <script type="module">
+    import { SchemaDiagram, VERSION } from '../dist/sqlize-erd.esm.js';
+
+    const samples = ['mysql80_sakila', 'mariadb118_university', 'mssql2022aw', 'oracle23hr', 'firebird4_employee',
+      'rdb5_marketplace', 'sqlite3_data', 'psql18demo', 'psql17postgis', 'duckdb_data', 'weird-names'];
+    const $ = (id) => document.getElementById(id);
+    $('sample').innerHTML = samples.map((s) => `<option>${s}</option>`).join('');
+    document.title += ` ${VERSION}`;
+
+    let diagram, current;
+    const theme = () => ($('dark').checked ? 'dark' : 'light');
+
+    async function draw(schema) {
+      current = schema;
+      $('warnings').textContent = '';
+      const t0 = performance.now();
+      try {
+        diagram?.destroy();
+        diagram = new SchemaDiagram($('erd'), schema, { theme: theme(), showTypes: $('types').checked });
+        await diagram.ready;
+        $('tableNames').innerHTML = '';
+        for (const tb of diagram.schema.tables) { const o = document.createElement('option'); o.value = tb.name; $('tableNames').append(o); }
+        showZoom();
+        const s = diagram.schema;
+        $('stats').textContent = `${s.tables.length} tables, ${s.foreign_keys.length} keys, ${Math.round(performance.now() - t0)} ms`;
+        if (diagram.warnings.length) $('warnings').textContent = `${diagram.warnings.length} warning(s): ${diagram.warnings[0]}`;
+      } catch (e) {
+        $('erd').innerHTML = '';
+        const div = document.createElement('div');
+        div.id = 'error';
+        div.textContent = e.message;
+        $('erd').append(div);
+        $('stats').textContent = '';
+      }
+    }
+    async function loadSample() {
+      const r = await fetch(`../fixtures/${$('sample').value}.json`);
+      draw(await r.json());
+    }
+
+    const showZoom = () => { if (diagram) $('zoom').textContent = Math.round(diagram.getView().k * 100) + '%'; };
+    $('erd').addEventListener('erd:view', showZoom);
+    $('find').onchange = () => { if (diagram && !diagram.focusTable($('find').value)) $('find').select(); };
+    const fileName = () => (current && typeof current === 'object' && current.sql_version) || 'diagram';
+    $('svgBtn').onclick = () => diagram?.download('svg', fileName() + '.svg');
+    $('pngBtn').onclick = () => diagram?.download('png', fileName() + '.png', { scale: 2 });
+    window.__erd = () => diagram; // for automated checks
+    $('sample').onchange = loadSample;
+    $('pasteBtn').onclick = () => $('paste').classList.toggle('open');
+    $('drawBtn').onclick = () => draw($('json').value);
+    $('dark').onchange = () => { document.body.classList.toggle('dark', $('dark').checked); diagram?.setTheme(theme()); };
+    $('types').onchange = () => current && draw(current);
+    $('dark').checked = matchMedia('(prefers-color-scheme: dark)').matches;
+    document.body.classList.toggle('dark', $('dark').checked);
+    loadSample();
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "sqlize-erd",
+  "version": "0.0.0",
+  "description": "Interactive ER diagrams from a JSON database schema: ELK layout, SVG, pan/zoom, themes, export. No framework.",
+  "type": "module",
+  "main": "./dist/sqlize-erd.esm.js",
+  "module": "./dist/sqlize-erd.esm.js",
+  "exports": {
+    ".": "./dist/sqlize-erd.esm.js",
+    "./css": "./dist/sqlize-erd.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schema.json",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "lint": "eslint .",
+    "check": "npm run lint && npm test && npm run build"
+  },
+  "keywords": [
+    "erd",
+    "er-diagram",
+    "database",
+    "schema",
+    "diagram",
+    "sql",
+    "svg",
+    "elk"
+  ],
+  "license": "MIT",
+  "author": "Slava Rozhnev",
+  "homepage": "https://sqlize.online",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "elkjs": "0.12.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "esbuild": "0.28.2",
+    "eslint": "^10.0.0",
+    "globals": "^17.0.0"
+  }
+}

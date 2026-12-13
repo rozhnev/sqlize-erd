@@ -1,0 +1,256 @@
+{
+ "sql_version": "oracle23hr",
+ "tables": {
+  "REGIONS": [
+   {
+    "name": "REGION_ID",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "REGION_NAME",
+    "type": "VARCHAR2",
+    "pk": false
+   }
+  ],
+  "COUNTRIES": [
+   {
+    "name": "COUNTRY_ID",
+    "type": "CHAR",
+    "pk": false
+   },
+   {
+    "name": "COUNTRY_NAME",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "REGION_ID",
+    "type": "NUMBER",
+    "pk": false
+   }
+  ],
+  "LOCATIONS": [
+   {
+    "name": "LOCATION_ID",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "STREET_ADDRESS",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "POSTAL_CODE",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "CITY",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "STATE_PROVINCE",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "COUNTRY_ID",
+    "type": "CHAR",
+    "pk": false
+   }
+  ],
+  "DEPARTMENTS": [
+   {
+    "name": "DEPARTMENT_ID",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "DEPARTMENT_NAME",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "MANAGER_ID",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "LOCATION_ID",
+    "type": "NUMBER",
+    "pk": false
+   }
+  ],
+  "JOBS": [
+   {
+    "name": "JOB_ID",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "JOB_TITLE",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "MIN_SALARY",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "MAX_SALARY",
+    "type": "NUMBER",
+    "pk": false
+   }
+  ],
+  "EMPLOYEES": [
+   {
+    "name": "EMPLOYEE_ID",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "FIRST_NAME",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "LAST_NAME",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "EMAIL",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "PHONE_NUMBER",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "HIRE_DATE",
+    "type": "DATE",
+    "pk": false
+   },
+   {
+    "name": "JOB_ID",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "SALARY",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "COMMISSION_PCT",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "MANAGER_ID",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "DEPARTMENT_ID",
+    "type": "NUMBER",
+    "pk": false
+   }
+  ],
+  "JOB_HISTORY": [
+   {
+    "name": "EMPLOYEE_ID",
+    "type": "NUMBER",
+    "pk": false
+   },
+   {
+    "name": "START_DATE",
+    "type": "DATE",
+    "pk": false
+   },
+   {
+    "name": "END_DATE",
+    "type": "DATE",
+    "pk": false
+   },
+   {
+    "name": "JOB_ID",
+    "type": "VARCHAR2",
+    "pk": false
+   },
+   {
+    "name": "DEPARTMENT_ID",
+    "type": "NUMBER",
+    "pk": false
+   }
+  ]
+ },
+ "foreign_keys": [
+  {
+   "table": "COUNTRIES",
+   "column": "REGION_ID",
+   "ref_table": "REGIONS",
+   "ref_column": "REGION_ID"
+  },
+  {
+   "table": "LOCATIONS",
+   "column": "COUNTRY_ID",
+   "ref_table": "COUNTRIES",
+   "ref_column": "COUNTRY_ID"
+  },
+  {
+   "table": "DEPARTMENTS",
+   "column": "LOCATION_ID",
+   "ref_table": "LOCATIONS",
+   "ref_column": "LOCATION_ID"
+  },
+  {
+   "table": "EMPLOYEES",
+   "column": "DEPARTMENT_ID",
+   "ref_table": "DEPARTMENTS",
+   "ref_column": "DEPARTMENT_ID"
+  },
+  {
+   "table": "EMPLOYEES",
+   "column": "JOB_ID",
+   "ref_table": "JOBS",
+   "ref_column": "JOB_ID"
+  },
+  {
+   "table": "EMPLOYEES",
+   "column": "MANAGER_ID",
+   "ref_table": "EMPLOYEES",
+   "ref_column": "EMPLOYEE_ID"
+  },
+  {
+   "table": "DEPARTMENTS",
+   "column": "MANAGER_ID",
+   "ref_table": "EMPLOYEES",
+   "ref_column": "EMPLOYEE_ID"
+  },
+  {
+   "table": "JOB_HISTORY",
+   "column": "JOB_ID",
+   "ref_table": "JOBS",
+   "ref_column": "JOB_ID"
+  },
+  {
+   "table": "JOB_HISTORY",
+   "column": "EMPLOYEE_ID",
+   "ref_table": "EMPLOYEES",
+   "ref_column": "EMPLOYEE_ID"
+  },
+  {
+   "table": "JOB_HISTORY",
+   "column": "DEPARTMENT_ID",
+   "ref_table": "DEPARTMENTS",
+   "ref_column": "DEPARTMENT_ID"
+  }
+ ]
+}

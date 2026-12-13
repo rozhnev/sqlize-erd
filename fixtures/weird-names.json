@@ -1,0 +1,22 @@
+{
+ "sql_version": "handmade",
+ "tables": {
+  "<script>alert(1)</script>": [
+   { "name": "id", "type": "int", "pk": true },
+   { "name": "a\"b & c", "type": "varchar(10)", "pk": false }
+  ],
+  "order details": [
+   { "name": "order id", "type": "int", "pk": true },
+   { "name": "parent_id", "type": "int", "pk": false },
+   { "name": "x</text><text>", "type": "text", "pk": false },
+   { "name": "naïve_ünïcode_名前", "type": "nvarchar(50)", "pk": false }
+  ],
+  "a_table_with_a_very_long_name_that_keeps_going_and_going": [
+   { "name": "id", "type": "numeric(38, 10) generated always as identity", "pk": true }
+  ]
+ },
+ "foreign_keys": [
+  { "table": "order details", "column": "parent_id", "ref_table": "order details", "ref_column": "order id" },
+  { "table": "order details", "column": "order id", "ref_table": "<script>alert(1)</script>", "ref_column": "id" }
+ ]
+}

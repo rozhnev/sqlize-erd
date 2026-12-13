@@ -1,0 +1,103 @@
+{
+ "sql_version": "duckdb_data",
+ "tables": {
+  "yellow_tripdata": [
+   {
+    "name": "VendorID",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "tpep_pickup_datetime",
+    "type": "TIMESTAMP",
+    "pk": false
+   },
+   {
+    "name": "tpep_dropoff_datetime",
+    "type": "TIMESTAMP",
+    "pk": false
+   },
+   {
+    "name": "passenger_count",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "trip_distance",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "RatecodeID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "store_and_fwd_flag",
+    "type": "VARCHAR",
+    "pk": false
+   },
+   {
+    "name": "PULocationID",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "DOLocationID",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "payment_type",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "fare_amount",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "extra",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "mta_tax",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "tip_amount",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "tolls_amount",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "improvement_surcharge",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "total_amount",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "congestion_surcharge",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "Airport_fee",
+    "type": "DOUBLE",
+    "pk": false
+   }
+  ]
+ },
+ "foreign_keys": []
+}

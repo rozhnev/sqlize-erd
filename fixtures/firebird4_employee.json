@@ -1,0 +1,514 @@
+{
+ "sql_version": "firebird4_employee",
+ "tables": {
+  "COUNTRY": [
+   {
+    "name": "COUNTRY",
+    "type": "VARCHAR(15)",
+    "pk": false
+   },
+   {
+    "name": "CURRENCY",
+    "type": "VARCHAR(10)",
+    "pk": false
+   }
+  ],
+  "CUSTOMER": [
+   {
+    "name": "CUST_NO",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "CUSTOMER",
+    "type": "VARCHAR(25)",
+    "pk": false
+   },
+   {
+    "name": "CONTACT_FIRST",
+    "type": "VARCHAR(15)",
+    "pk": false
+   },
+   {
+    "name": "CONTACT_LAST",
+    "type": "VARCHAR(20)",
+    "pk": false
+   },
+   {
+    "name": "PHONE_NO",
+    "type": "VARCHAR(20)",
+    "pk": false
+   },
+   {
+    "name": "ADDRESS_LINE1",
+    "type": "VARCHAR(30)",
+    "pk": false
+   },
+   {
+    "name": "ADDRESS_LINE2",
+    "type": "VARCHAR(30)",
+    "pk": false
+   },
+   {
+    "name": "CITY",
+    "type": "VARCHAR(25)",
+    "pk": false
+   },
+   {
+    "name": "STATE_PROVINCE",
+    "type": "VARCHAR(15)",
+    "pk": false
+   },
+   {
+    "name": "COUNTRY",
+    "type": "VARCHAR(15)",
+    "pk": false
+   },
+   {
+    "name": "POSTAL_CODE",
+    "type": "VARCHAR(12)",
+    "pk": false
+   },
+   {
+    "name": "ON_HOLD",
+    "type": "CHAR(1)",
+    "pk": false
+   }
+  ],
+  "DEPARTMENT": [
+   {
+    "name": "DEPT_NO",
+    "type": "CHAR(3)",
+    "pk": false
+   },
+   {
+    "name": "DEPARTMENT",
+    "type": "VARCHAR(25)",
+    "pk": false
+   },
+   {
+    "name": "HEAD_DEPT",
+    "type": "CHAR(3)",
+    "pk": false
+   },
+   {
+    "name": "MNGR_NO",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "BUDGET",
+    "type": "DECIMAL(12,2)",
+    "pk": false
+   },
+   {
+    "name": "LOCATION",
+    "type": "VARCHAR(15)",
+    "pk": false
+   },
+   {
+    "name": "PHONE_NO",
+    "type": "VARCHAR(20)",
+    "pk": false
+   }
+  ],
+  "EMPLOYEE": [
+   {
+    "name": "EMP_NO",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "FIRST_NAME",
+    "type": "VARCHAR(15)",
+    "pk": false
+   },
+   {
+    "name": "LAST_NAME",
+    "type": "VARCHAR(20)",
+    "pk": false
+   },
+   {
+    "name": "PHONE_EXT",
+    "type": "VARCHAR(4)",
+    "pk": false
+   },
+   {
+    "name": "HIRE_DATE",
+    "type": "TIMESTAMP",
+    "pk": false
+   },
+   {
+    "name": "DEPT_NO",
+    "type": "CHAR(3)",
+    "pk": false
+   },
+   {
+    "name": "JOB_CODE",
+    "type": "VARCHAR(5)",
+    "pk": false
+   },
+   {
+    "name": "JOB_GRADE",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "JOB_COUNTRY",
+    "type": "VARCHAR(15)",
+    "pk": false
+   },
+   {
+    "name": "SALARY",
+    "type": "NUMERIC(10,2)",
+    "pk": false
+   },
+   {
+    "name": "FULL_NAME",
+    "type": "VARCHAR(37)",
+    "pk": false
+   }
+  ],
+  "EMPLOYEE_PROJECT": [
+   {
+    "name": "EMP_NO",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "PROJ_ID",
+    "type": "CHAR(5)",
+    "pk": false
+   }
+  ],
+  "JOB": [
+   {
+    "name": "JOB_CODE",
+    "type": "VARCHAR(5)",
+    "pk": false
+   },
+   {
+    "name": "JOB_GRADE",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "JOB_COUNTRY",
+    "type": "VARCHAR(15)",
+    "pk": false
+   },
+   {
+    "name": "JOB_TITLE",
+    "type": "VARCHAR(25)",
+    "pk": false
+   },
+   {
+    "name": "MIN_SALARY",
+    "type": "NUMERIC(10,2)",
+    "pk": false
+   },
+   {
+    "name": "MAX_SALARY",
+    "type": "NUMERIC(10,2)",
+    "pk": false
+   },
+   {
+    "name": "JOB_REQUIREMENT",
+    "type": "BLOB   ",
+    "pk": false
+   },
+   {
+    "name": "LANGUAGE_REQ",
+    "type": "VARCHAR(15)",
+    "pk": false
+   }
+  ],
+  "PROJECT": [
+   {
+    "name": "PROJ_ID",
+    "type": "CHAR(5)",
+    "pk": false
+   },
+   {
+    "name": "PROJ_NAME",
+    "type": "VARCHAR(20)",
+    "pk": false
+   },
+   {
+    "name": "PROJ_DESC",
+    "type": "BLOB   ",
+    "pk": false
+   },
+   {
+    "name": "TEAM_LEADER",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "PRODUCT",
+    "type": "VARCHAR(12)",
+    "pk": false
+   }
+  ],
+  "PROJ_DEPT_BUDGET": [
+   {
+    "name": "FISCAL_YEAR",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "PROJ_ID",
+    "type": "CHAR(5)",
+    "pk": false
+   },
+   {
+    "name": "DEPT_NO",
+    "type": "CHAR(3)",
+    "pk": false
+   },
+   {
+    "name": "QUART_HEAD_CNT",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "PROJECTED_BUDGET",
+    "type": "DECIMAL(12,2)",
+    "pk": false
+   }
+  ],
+  "SALARY_HISTORY": [
+   {
+    "name": "EMP_NO",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "CHANGE_DATE",
+    "type": "TIMESTAMP",
+    "pk": false
+   },
+   {
+    "name": "UPDATER_ID",
+    "type": "VARCHAR(20)",
+    "pk": false
+   },
+   {
+    "name": "OLD_SALARY",
+    "type": "NUMERIC(10,2)",
+    "pk": false
+   },
+   {
+    "name": "PERCENT_CHANGE",
+    "type": "DOUBLE",
+    "pk": false
+   },
+   {
+    "name": "NEW_SALARY",
+    "type": "DOUBLE",
+    "pk": false
+   }
+  ],
+  "SALES": [
+   {
+    "name": "PO_NUMBER",
+    "type": "CHAR(8)",
+    "pk": false
+   },
+   {
+    "name": "CUST_NO",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "SALES_REP",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "ORDER_STATUS",
+    "type": "VARCHAR(7)",
+    "pk": false
+   },
+   {
+    "name": "ORDER_DATE",
+    "type": "TIMESTAMP",
+    "pk": false
+   },
+   {
+    "name": "SHIP_DATE",
+    "type": "TIMESTAMP",
+    "pk": false
+   },
+   {
+    "name": "DATE_NEEDED",
+    "type": "TIMESTAMP",
+    "pk": false
+   },
+   {
+    "name": "PAID",
+    "type": "CHAR(1)",
+    "pk": false
+   },
+   {
+    "name": "QTY_ORDERED",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "TOTAL_VALUE",
+    "type": "DECIMAL(9,2)",
+    "pk": false
+   },
+   {
+    "name": "DISCOUNT",
+    "type": "FLOAT",
+    "pk": false
+   },
+   {
+    "name": "ITEM_TYPE",
+    "type": "VARCHAR(12)",
+    "pk": false
+   },
+   {
+    "name": "AGED",
+    "type": "NUMERIC(18,9)",
+    "pk": false
+   }
+  ]
+ },
+ "foreign_keys": [
+  {
+   "table": "CUSTOMER",
+   "column": "COUNTRY",
+   "ref_table": "COUNTRY",
+   "ref_column": "COUNTRY"
+  },
+  {
+   "table": "DEPARTMENT",
+   "column": "HEAD_DEPT",
+   "ref_table": "DEPARTMENT",
+   "ref_column": "DEPT_NO"
+  },
+  {
+   "table": "DEPARTMENT",
+   "column": "MNGR_NO",
+   "ref_table": "EMPLOYEE",
+   "ref_column": "EMP_NO"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "DEPT_NO",
+   "ref_table": "DEPARTMENT",
+   "ref_column": "DEPT_NO"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "JOB_CODE",
+   "ref_table": "JOB",
+   "ref_column": "JOB_CODE"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "JOB_CODE",
+   "ref_table": "JOB",
+   "ref_column": "JOB_GRADE"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "JOB_CODE",
+   "ref_table": "JOB",
+   "ref_column": "JOB_COUNTRY"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "JOB_GRADE",
+   "ref_table": "JOB",
+   "ref_column": "JOB_CODE"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "JOB_GRADE",
+   "ref_table": "JOB",
+   "ref_column": "JOB_GRADE"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "JOB_GRADE",
+   "ref_table": "JOB",
+   "ref_column": "JOB_COUNTRY"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "JOB_COUNTRY",
+   "ref_table": "JOB",
+   "ref_column": "JOB_CODE"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "JOB_COUNTRY",
+   "ref_table": "JOB",
+   "ref_column": "JOB_GRADE"
+  },
+  {
+   "table": "EMPLOYEE",
+   "column": "JOB_COUNTRY",
+   "ref_table": "JOB",
+   "ref_column": "JOB_COUNTRY"
+  },
+  {
+   "table": "EMPLOYEE_PROJECT",
+   "column": "EMP_NO",
+   "ref_table": "EMPLOYEE",
+   "ref_column": "EMP_NO"
+  },
+  {
+   "table": "EMPLOYEE_PROJECT",
+   "column": "PROJ_ID",
+   "ref_table": "PROJECT",
+   "ref_column": "PROJ_ID"
+  },
+  {
+   "table": "JOB",
+   "column": "JOB_COUNTRY",
+   "ref_table": "COUNTRY",
+   "ref_column": "COUNTRY"
+  },
+  {
+   "table": "PROJECT",
+   "column": "TEAM_LEADER",
+   "ref_table": "EMPLOYEE",
+   "ref_column": "EMP_NO"
+  },
+  {
+   "table": "PROJ_DEPT_BUDGET",
+   "column": "DEPT_NO",
+   "ref_table": "DEPARTMENT",
+   "ref_column": "DEPT_NO"
+  },
+  {
+   "table": "PROJ_DEPT_BUDGET",
+   "column": "PROJ_ID",
+   "ref_table": "PROJECT",
+   "ref_column": "PROJ_ID"
+  },
+  {
+   "table": "SALARY_HISTORY",
+   "column": "EMP_NO",
+   "ref_table": "EMPLOYEE",
+   "ref_column": "EMP_NO"
+  },
+  {
+   "table": "SALES",
+   "column": "CUST_NO",
+   "ref_table": "CUSTOMER",
+   "ref_column": "CUST_NO"
+  },
+  {
+   "table": "SALES",
+   "column": "SALES_REP",
+   "ref_table": "EMPLOYEE",
+   "ref_column": "EMP_NO"
+  }
+ ]
+}

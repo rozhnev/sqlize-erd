@@ -1,0 +1,773 @@
+{
+ "sql_version": "rdb5_marketplace",
+ "tables": {
+  "ADDRESSES": [
+   {
+    "name": "ADDRESS_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "ADDRESS",
+    "type": "VARCHAR(2048)",
+    "pk": false
+   },
+   {
+    "name": "LATITUDE",
+    "type": "NUMERIC(9,6)",
+    "pk": false
+   },
+   {
+    "name": "LONGITUDE",
+    "type": "NUMERIC(9,6)",
+    "pk": false
+   }
+  ],
+  "ADDR_WITH_AREA": [
+   {
+    "name": "ADDRESS_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "LATITUDE",
+    "type": "UNKNOWN",
+    "pk": false
+   },
+   {
+    "name": "LONGITUDE",
+    "type": "UNKNOWN",
+    "pk": false
+   },
+   {
+    "name": "CITY",
+    "type": "VARCHAR(120)",
+    "pk": false
+   },
+   {
+    "name": "REGION",
+    "type": "VARCHAR(320)",
+    "pk": false
+   },
+   {
+    "name": "AREA",
+    "type": "VARCHAR(480)",
+    "pk": false
+   },
+   {
+    "name": "POPULATION",
+    "type": "DECIMAL(10,2)",
+    "pk": false
+   },
+   {
+    "name": "LOCALE",
+    "type": "VARCHAR(160)",
+    "pk": false
+   },
+   {
+    "name": "COUNTRY",
+    "type": "VARCHAR(120)",
+    "pk": false
+   }
+  ],
+  "CUSTOMERS": [
+   {
+    "name": "CUSTOMER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "NAME",
+    "type": "VARCHAR(1020)",
+    "pk": false
+   },
+   {
+    "name": "EMAIL",
+    "type": "VARCHAR(1020)",
+    "pk": false
+   },
+   {
+    "name": "PHONE",
+    "type": "CHAR(80)",
+    "pk": false
+   }
+  ],
+  "CUSTOMER_ADDRESSES": [
+   {
+    "name": "CUSTOMER_ADDRESS_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "CUSTOMER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "ADDRESS_ID",
+    "type": "BIGINT",
+    "pk": false
+   }
+  ],
+  "GOODS": [
+   {
+    "name": "GOODS_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "NAME",
+    "type": "VARCHAR(1020)",
+    "pk": false
+   },
+   {
+    "name": "DESCRIPTION",
+    "type": "VARCHAR(20000)",
+    "pk": false
+   },
+   {
+    "name": "ATTRIBUTES",
+    "type": "BLOB   ",
+    "pk": false
+   },
+   {
+    "name": "MAIN_IMAGE_URL",
+    "type": "VARCHAR(20000)",
+    "pk": false
+   }
+  ],
+  "MEDIA": [
+   {
+    "name": "MEDIA_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "URL",
+    "type": "VARCHAR(20000)",
+    "pk": false
+   },
+   {
+    "name": "UPLOADED_AT",
+    "type": "UNKNOWN",
+    "pk": false
+   }
+  ],
+  "ORDERS": [
+   {
+    "name": "ORDER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "CUSTOMER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "ORDER_DATE",
+    "type": "UNKNOWN",
+    "pk": false
+   },
+   {
+    "name": "TOTAL_PRICE",
+    "type": "DECIMAL(10,2)",
+    "pk": false
+   },
+   {
+    "name": "TOTAL_PRODUCTS_AMOUNT",
+    "type": "DECIMAL(10,2)",
+    "pk": false
+   },
+   {
+    "name": "STATUS_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "PAYMENT_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "PICKUP_POINT_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "SHIP_METHOD_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "DELIVERY_DATE",
+    "type": "UNKNOWN",
+    "pk": false
+   },
+   {
+    "name": "TRACKING_NUMBER",
+    "type": "CHAR(144)",
+    "pk": false
+   }
+  ],
+  "ORDER_CANCELLATIONS": [
+   {
+    "name": "CANCELLATION_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "ORDER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "CANCELLATION_REASON",
+    "type": "BLOB   ",
+    "pk": false
+   },
+   {
+    "name": "CANCELLED_BY",
+    "type": "VARCHAR(400)",
+    "pk": false
+   },
+   {
+    "name": "CANCELLED_AT",
+    "type": "UNKNOWN",
+    "pk": false
+   }
+  ],
+  "ORDER_ITEMS": [
+   {
+    "name": "ORDER_ITEM_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "ORDER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "PRODUCT_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "WAREHOUSE_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "QUANTITY",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "PRICE",
+    "type": "DECIMAL(10,2)",
+    "pk": false
+   },
+   {
+    "name": "TOTAL_PRICE",
+    "type": "UNKNOWN",
+    "pk": false
+   }
+  ],
+  "ORDER_STATUSES": [
+   {
+    "name": "STATUS_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "NAME",
+    "type": "VARCHAR(200)",
+    "pk": false
+   }
+  ],
+  "PAYMENTS": [
+   {
+    "name": "PAYMENT_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "AMOUNT",
+    "type": "DECIMAL(10,2)",
+    "pk": false
+   },
+   {
+    "name": "PAYMENT_DATE",
+    "type": "UNKNOWN",
+    "pk": false
+   },
+   {
+    "name": "ORDER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "PAYMENT_STATUS",
+    "type": "CHAR(16)",
+    "pk": false
+   },
+   {
+    "name": "REF_PAYMENT_ID",
+    "type": "BIGINT",
+    "pk": false
+   }
+  ],
+  "PAYMENT_STATUSES": [
+   {
+    "name": "STATUS_ID",
+    "type": "CHAR(16)",
+    "pk": false
+   },
+   {
+    "name": "NAME",
+    "type": "VARCHAR(200)",
+    "pk": false
+   }
+  ],
+  "PICKUP_MEDIA": [
+   {
+    "name": "PICKUP_MEDIA_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "PICKUP_POINT_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "MEDIA_ID",
+    "type": "BIGINT",
+    "pk": false
+   }
+  ],
+  "PICKUP_POINTS": [
+   {
+    "name": "PICKUP_POINT_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "ADDRESS_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "CONTACT_INFO",
+    "type": "BLOB   ",
+    "pk": false
+   }
+  ],
+  "PRODUCTS": [
+   {
+    "name": "PRODUCT_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "GOODS_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "PRICE",
+    "type": "UNKNOWN",
+    "pk": false
+   },
+   {
+    "name": "DISCOUNT_PERCENT",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "TAX_PERCENT",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "STOCK_QUANTITY",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "SELLER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "END_PRICE",
+    "type": "UNKNOWN",
+    "pk": false
+   }
+  ],
+  "PRODUCTS_MEDIA": [
+   {
+    "name": "PRODUCT_MEDIA_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "PRODUCT_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "MEDIA_ID",
+    "type": "BIGINT",
+    "pk": false
+   }
+  ],
+  "REVIEWS": [
+   {
+    "name": "REVIEW_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "PRODUCT_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "CUSTOMER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "RATING",
+    "type": "DECIMAL(2,1)",
+    "pk": false
+   },
+   {
+    "name": "COMMENT",
+    "type": "BLOB   ",
+    "pk": false
+   },
+   {
+    "name": "REVIEW_DATE",
+    "type": "UNKNOWN",
+    "pk": false
+   }
+  ],
+  "SELLERS": [
+   {
+    "name": "SELLER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "EMAIL",
+    "type": "VARCHAR(1020)",
+    "pk": false
+   },
+   {
+    "name": "PHONE",
+    "type": "CHAR(80)",
+    "pk": false
+   },
+   {
+    "name": "NAME",
+    "type": "VARCHAR(1020)",
+    "pk": false
+   },
+   {
+    "name": "CONTACT_INFO",
+    "type": "BLOB   ",
+    "pk": false
+   }
+  ],
+  "SELLER_WITH_AREA": [
+   {
+    "name": "SELLER_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "LATITUDE",
+    "type": "UNKNOWN",
+    "pk": false
+   },
+   {
+    "name": "LONGITUDE",
+    "type": "UNKNOWN",
+    "pk": false
+   },
+   {
+    "name": "NAME",
+    "type": "VARCHAR(1020)",
+    "pk": false
+   },
+   {
+    "name": "CONTACT_INFO",
+    "type": "VARCHAR(1020)",
+    "pk": false
+   },
+   {
+    "name": "CITY",
+    "type": "VARCHAR(120)",
+    "pk": false
+   },
+   {
+    "name": "REGION",
+    "type": "VARCHAR(320)",
+    "pk": false
+   },
+   {
+    "name": "AREA",
+    "type": "VARCHAR(480)",
+    "pk": false
+   },
+   {
+    "name": "POPULATION",
+    "type": "DECIMAL(10,2)",
+    "pk": false
+   },
+   {
+    "name": "LOCALE",
+    "type": "VARCHAR(160)",
+    "pk": false
+   },
+   {
+    "name": "COUNTRY",
+    "type": "VARCHAR(120)",
+    "pk": false
+   }
+  ],
+  "SHIPPING_METHODS": [
+   {
+    "name": "METHOD_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "NAME",
+    "type": "VARCHAR(1020)",
+    "pk": false
+   },
+   {
+    "name": "COST",
+    "type": "DECIMAL(10,2)",
+    "pk": false
+   }
+  ],
+  "TMPATT": [
+   {
+    "name": "ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "COLR",
+    "type": "VARCHAR(80)",
+    "pk": false
+   },
+   {
+    "name": "STARS",
+    "type": "SMALLINT",
+    "pk": false
+   }
+  ],
+  "WAREHOUSES": [
+   {
+    "name": "WAREHOUSE_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "ADDRESS_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "CAPACITY",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "CURRENT_STOCK",
+    "type": "INTEGER",
+    "pk": false
+   }
+  ],
+  "WAREHOUSE_STOCK": [
+   {
+    "name": "WAREHOUSE_ID",
+    "type": "SMALLINT",
+    "pk": false
+   },
+   {
+    "name": "PRODUCT_ID",
+    "type": "BIGINT",
+    "pk": false
+   },
+   {
+    "name": "STOCK_QUANTITY",
+    "type": "INTEGER",
+    "pk": false
+   },
+   {
+    "name": "LAST_UPDATED",
+    "type": "UNKNOWN",
+    "pk": false
+   }
+  ]
+ },
+ "foreign_keys": [
+  {
+   "table": "CUSTOMER_ADDRESSES",
+   "column": "ADDRESS_ID",
+   "ref_table": "ADDRESSES",
+   "ref_column": "ADDRESS_ID"
+  },
+  {
+   "table": "CUSTOMER_ADDRESSES",
+   "column": "CUSTOMER_ID",
+   "ref_table": "CUSTOMERS",
+   "ref_column": "CUSTOMER_ID"
+  },
+  {
+   "table": "ORDERS",
+   "column": "CUSTOMER_ID",
+   "ref_table": "CUSTOMERS",
+   "ref_column": "CUSTOMER_ID"
+  },
+  {
+   "table": "ORDERS",
+   "column": "PICKUP_POINT_ID",
+   "ref_table": "PICKUP_POINTS",
+   "ref_column": "PICKUP_POINT_ID"
+  },
+  {
+   "table": "ORDERS",
+   "column": "SHIP_METHOD_ID",
+   "ref_table": "SHIPPING_METHODS",
+   "ref_column": "METHOD_ID"
+  },
+  {
+   "table": "ORDERS",
+   "column": "STATUS_ID",
+   "ref_table": "ORDER_STATUSES",
+   "ref_column": "STATUS_ID"
+  },
+  {
+   "table": "ORDER_CANCELLATIONS",
+   "column": "ORDER_ID",
+   "ref_table": "ORDERS",
+   "ref_column": "ORDER_ID"
+  },
+  {
+   "table": "ORDER_ITEMS",
+   "column": "ORDER_ID",
+   "ref_table": "ORDERS",
+   "ref_column": "ORDER_ID"
+  },
+  {
+   "table": "ORDER_ITEMS",
+   "column": "PRODUCT_ID",
+   "ref_table": "PRODUCTS",
+   "ref_column": "PRODUCT_ID"
+  },
+  {
+   "table": "ORDER_ITEMS",
+   "column": "WAREHOUSE_ID",
+   "ref_table": "WAREHOUSES",
+   "ref_column": "WAREHOUSE_ID"
+  },
+  {
+   "table": "PAYMENTS",
+   "column": "PAYMENT_STATUS",
+   "ref_table": "PAYMENT_STATUSES",
+   "ref_column": "STATUS_ID"
+  },
+  {
+   "table": "PAYMENTS",
+   "column": "ORDER_ID",
+   "ref_table": "ORDERS",
+   "ref_column": "ORDER_ID"
+  },
+  {
+   "table": "PAYMENTS",
+   "column": "REF_PAYMENT_ID",
+   "ref_table": "PAYMENTS",
+   "ref_column": "PAYMENT_ID"
+  },
+  {
+   "table": "PICKUP_MEDIA",
+   "column": "MEDIA_ID",
+   "ref_table": "MEDIA",
+   "ref_column": "MEDIA_ID"
+  },
+  {
+   "table": "PICKUP_MEDIA",
+   "column": "PICKUP_POINT_ID",
+   "ref_table": "PICKUP_POINTS",
+   "ref_column": "PICKUP_POINT_ID"
+  },
+  {
+   "table": "PICKUP_POINTS",
+   "column": "ADDRESS_ID",
+   "ref_table": "ADDRESSES",
+   "ref_column": "ADDRESS_ID"
+  },
+  {
+   "table": "PRODUCTS",
+   "column": "GOODS_ID",
+   "ref_table": "GOODS",
+   "ref_column": "GOODS_ID"
+  },
+  {
+   "table": "PRODUCTS",
+   "column": "SELLER_ID",
+   "ref_table": "SELLERS",
+   "ref_column": "SELLER_ID"
+  },
+  {
+   "table": "PRODUCTS_MEDIA",
+   "column": "MEDIA_ID",
+   "ref_table": "MEDIA",
+   "ref_column": "MEDIA_ID"
+  },
+  {
+   "table": "PRODUCTS_MEDIA",
+   "column": "PRODUCT_ID",
+   "ref_table": "PRODUCTS",
+   "ref_column": "PRODUCT_ID"
+  },
+  {
+   "table": "REVIEWS",
+   "column": "CUSTOMER_ID",
+   "ref_table": "CUSTOMERS",
+   "ref_column": "CUSTOMER_ID"
+  },
+  {
+   "table": "REVIEWS",
+   "column": "PRODUCT_ID",
+   "ref_table": "PRODUCTS",
+   "ref_column": "PRODUCT_ID"
+  },
+  {
+   "table": "WAREHOUSES",
+   "column": "ADDRESS_ID",
+   "ref_table": "ADDRESSES",
+   "ref_column": "ADDRESS_ID"
+  },
+  {
+   "table": "WAREHOUSE_STOCK",
+   "column": "PRODUCT_ID",
+   "ref_table": "PRODUCTS",
+   "ref_column": "PRODUCT_ID"
+  },
+  {
+   "table": "WAREHOUSE_STOCK",
+   "column": "WAREHOUSE_ID",
+   "ref_table": "WAREHOUSES",
+   "ref_column": "WAREHOUSE_ID"
+  }
+ ]
+}

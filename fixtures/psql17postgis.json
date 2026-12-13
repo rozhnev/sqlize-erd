@@ -1,0 +1,285 @@
+{
+ "sql_version": "psql17postgis",
+ "tables": {
+  "capitals": [
+   {
+    "name": "id",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "country_id",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "location",
+    "type": "USER-DEFINED",
+    "pk": false
+   }
+  ],
+  "countries": [
+   {
+    "name": "id",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "border",
+    "type": "USER-DEFINED",
+    "pk": false
+   }
+  ],
+  "nyc_census_blocks": [
+   {
+    "name": "gid",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "blkid",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "popn_total",
+    "type": "double precision",
+    "pk": false
+   },
+   {
+    "name": "popn_white",
+    "type": "double precision",
+    "pk": false
+   },
+   {
+    "name": "popn_black",
+    "type": "double precision",
+    "pk": false
+   },
+   {
+    "name": "popn_nativ",
+    "type": "double precision",
+    "pk": false
+   },
+   {
+    "name": "popn_asian",
+    "type": "double precision",
+    "pk": false
+   },
+   {
+    "name": "popn_other",
+    "type": "double precision",
+    "pk": false
+   },
+   {
+    "name": "boroname",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "geom",
+    "type": "USER-DEFINED",
+    "pk": false
+   }
+  ],
+  "nyc_homicides": [
+   {
+    "name": "gid",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "incident_d",
+    "type": "date",
+    "pk": false
+   },
+   {
+    "name": "boroname",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "num_victim",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "primary_mo",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "id",
+    "type": "double precision",
+    "pk": false
+   },
+   {
+    "name": "weapon",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "light_dark",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "year",
+    "type": "double precision",
+    "pk": false
+   },
+   {
+    "name": "geom",
+    "type": "USER-DEFINED",
+    "pk": false
+   }
+  ],
+  "nyc_neighborhoods": [
+   {
+    "name": "gid",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "boroname",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "geom",
+    "type": "USER-DEFINED",
+    "pk": false
+   }
+  ],
+  "nyc_streets": [
+   {
+    "name": "gid",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "id",
+    "type": "double precision",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "oneway",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "type",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "geom",
+    "type": "USER-DEFINED",
+    "pk": false
+   }
+  ],
+  "nyc_subway_stations": [
+   {
+    "name": "gid",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "objectid",
+    "type": "numeric",
+    "pk": false
+   },
+   {
+    "name": "id",
+    "type": "numeric",
+    "pk": false
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "alt_name",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "cross_st",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "long_name",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "label",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "borough",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "nghbhd",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "routes",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "transfers",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "color",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "express",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "closed",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "geom",
+    "type": "USER-DEFINED",
+    "pk": false
+   }
+  ]
+ },
+ "foreign_keys": []
+}

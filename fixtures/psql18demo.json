@@ -1,0 +1,207 @@
+{
+ "sql_version": "psql18demo",
+ "tables": {
+  "aircrafts_data": [
+   {
+    "name": "aircraft_code",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "model",
+    "type": "jsonb",
+    "pk": false
+   },
+   {
+    "name": "range",
+    "type": "integer",
+    "pk": false
+   }
+  ],
+  "airports_data": [
+   {
+    "name": "airport_code",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "airport_name",
+    "type": "jsonb",
+    "pk": false
+   },
+   {
+    "name": "city",
+    "type": "jsonb",
+    "pk": false
+   },
+   {
+    "name": "coordinates",
+    "type": "point",
+    "pk": false
+   },
+   {
+    "name": "timezone",
+    "type": "text",
+    "pk": false
+   }
+  ],
+  "boarding_passes": [
+   {
+    "name": "ticket_no",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "flight_id",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "boarding_no",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "seat_no",
+    "type": "character varying",
+    "pk": false
+   }
+  ],
+  "bookings": [
+   {
+    "name": "book_ref",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "book_date",
+    "type": "timestamp with time zone",
+    "pk": false
+   },
+   {
+    "name": "total_amount",
+    "type": "numeric",
+    "pk": false
+   }
+  ],
+  "flights": [
+   {
+    "name": "flight_id",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "flight_no",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "scheduled_departure",
+    "type": "timestamp with time zone",
+    "pk": false
+   },
+   {
+    "name": "scheduled_arrival",
+    "type": "timestamp with time zone",
+    "pk": false
+   },
+   {
+    "name": "departure_airport",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "arrival_airport",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "status",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "aircraft_code",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "actual_departure",
+    "type": "timestamp with time zone",
+    "pk": false
+   },
+   {
+    "name": "actual_arrival",
+    "type": "timestamp with time zone",
+    "pk": false
+   }
+  ],
+  "seats": [
+   {
+    "name": "aircraft_code",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "seat_no",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "fare_conditions",
+    "type": "character varying",
+    "pk": false
+   }
+  ],
+  "ticket_flights": [
+   {
+    "name": "ticket_no",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "flight_id",
+    "type": "integer",
+    "pk": false
+   },
+   {
+    "name": "fare_conditions",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "pk": false
+   }
+  ],
+  "tickets": [
+   {
+    "name": "ticket_no",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "book_ref",
+    "type": "character",
+    "pk": false
+   },
+   {
+    "name": "passenger_id",
+    "type": "character varying",
+    "pk": false
+   },
+   {
+    "name": "passenger_name",
+    "type": "text",
+    "pk": false
+   },
+   {
+    "name": "contact_data",
+    "type": "jsonb",
+    "pk": false
+   }
+  ]
+ },
+ "foreign_keys": []
+}

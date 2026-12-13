@@ -1,0 +1,669 @@
+{
+ "sql_version": "mssql2022aw",
+ "tables": {
+  "Address": [
+   {
+    "name": "AddressID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "AddressLine1",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "AddressLine2",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "City",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "StateProvince",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "CountryRegion",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "PostalCode",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "BuildVersion": [
+   {
+    "name": "SystemInformationID",
+    "type": "tinyint",
+    "pk": false
+   },
+   {
+    "name": "Database Version",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "VersionDate",
+    "type": "datetime",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "Customer": [
+   {
+    "name": "CustomerID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "NameStyle",
+    "type": "bit",
+    "pk": false
+   },
+   {
+    "name": "Title",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "FirstName",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "MiddleName",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "LastName",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "Suffix",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "CompanyName",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "SalesPerson",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "EmailAddress",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "Phone",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "PasswordHash",
+    "type": "varchar",
+    "pk": false
+   },
+   {
+    "name": "PasswordSalt",
+    "type": "varchar",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "CustomerAddress": [
+   {
+    "name": "CustomerID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "AddressID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "AddressType",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "ErrorLog": [
+   {
+    "name": "ErrorLogID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ErrorTime",
+    "type": "datetime",
+    "pk": false
+   },
+   {
+    "name": "UserName",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "ErrorNumber",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ErrorSeverity",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ErrorState",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ErrorProcedure",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "ErrorLine",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ErrorMessage",
+    "type": "nvarchar",
+    "pk": false
+   }
+  ],
+  "Product": [
+   {
+    "name": "ProductID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "Name",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "ProductNumber",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "Color",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "StandardCost",
+    "type": "money",
+    "pk": false
+   },
+   {
+    "name": "ListPrice",
+    "type": "money",
+    "pk": false
+   },
+   {
+    "name": "Size",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "Weight",
+    "type": "decimal",
+    "pk": false
+   },
+   {
+    "name": "ProductCategoryID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ProductModelID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "SellStartDate",
+    "type": "datetime",
+    "pk": false
+   },
+   {
+    "name": "SellEndDate",
+    "type": "datetime",
+    "pk": false
+   },
+   {
+    "name": "DiscontinuedDate",
+    "type": "datetime",
+    "pk": false
+   },
+   {
+    "name": "ThumbNailPhoto",
+    "type": "varbinary",
+    "pk": false
+   },
+   {
+    "name": "ThumbnailPhotoFileName",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "ProductCategory": [
+   {
+    "name": "ProductCategoryID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ParentProductCategoryID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "Name",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "ProductDescription": [
+   {
+    "name": "ProductDescriptionID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "Description",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "ProductModel": [
+   {
+    "name": "ProductModelID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "Name",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "CatalogDescription",
+    "type": "xml",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "ProductModelProductDescription": [
+   {
+    "name": "ProductModelID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ProductDescriptionID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "Culture",
+    "type": "nchar",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "SalesOrderDetail": [
+   {
+    "name": "SalesOrderID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "SalesOrderDetailID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "OrderQty",
+    "type": "smallint",
+    "pk": false
+   },
+   {
+    "name": "ProductID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "UnitPrice",
+    "type": "money",
+    "pk": false
+   },
+   {
+    "name": "UnitPriceDiscount",
+    "type": "money",
+    "pk": false
+   },
+   {
+    "name": "LineTotal",
+    "type": "numeric",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "SalesOrderHeader": [
+   {
+    "name": "SalesOrderID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "RevisionNumber",
+    "type": "tinyint",
+    "pk": false
+   },
+   {
+    "name": "OrderDate",
+    "type": "datetime",
+    "pk": false
+   },
+   {
+    "name": "DueDate",
+    "type": "datetime",
+    "pk": false
+   },
+   {
+    "name": "ShipDate",
+    "type": "datetime",
+    "pk": false
+   },
+   {
+    "name": "Status",
+    "type": "tinyint",
+    "pk": false
+   },
+   {
+    "name": "OnlineOrderFlag",
+    "type": "bit",
+    "pk": false
+   },
+   {
+    "name": "SalesOrderNumber",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "PurchaseOrderNumber",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "AccountNumber",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "CustomerID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ShipToAddressID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "BillToAddressID",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "ShipMethod",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "CreditCardApprovalCode",
+    "type": "varchar",
+    "pk": false
+   },
+   {
+    "name": "SubTotal",
+    "type": "money",
+    "pk": false
+   },
+   {
+    "name": "TaxAmt",
+    "type": "money",
+    "pk": false
+   },
+   {
+    "name": "Freight",
+    "type": "money",
+    "pk": false
+   },
+   {
+    "name": "TotalDue",
+    "type": "money",
+    "pk": false
+   },
+   {
+    "name": "Comment",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "rowguid",
+    "type": "uniqueidentifier",
+    "pk": false
+   },
+   {
+    "name": "ModifiedDate",
+    "type": "datetime",
+    "pk": false
+   }
+  ],
+  "sysdiagrams": [
+   {
+    "name": "name",
+    "type": "nvarchar",
+    "pk": false
+   },
+   {
+    "name": "principal_id",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "diagram_id",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "version",
+    "type": "int",
+    "pk": false
+   },
+   {
+    "name": "definition",
+    "type": "varbinary",
+    "pk": false
+   }
+  ]
+ },
+ "foreign_keys": [
+  {
+   "table": "CustomerAddress",
+   "column": "CustomerID",
+   "ref_table": "Customer",
+   "ref_column": "CustomerID"
+  },
+  {
+   "table": "CustomerAddress",
+   "column": "AddressID",
+   "ref_table": "Address",
+   "ref_column": "AddressID"
+  },
+  {
+   "table": "Product",
+   "column": "ProductCategoryID",
+   "ref_table": "ProductCategory",
+   "ref_column": "ProductCategoryID"
+  },
+  {
+   "table": "Product",
+   "column": "ProductModelID",
+   "ref_table": "ProductModel",
+   "ref_column": "ProductModelID"
+  },
+  {
+   "table": "ProductCategory",
+   "column": "ParentProductCategoryID",
+   "ref_table": "ProductCategory",
+   "ref_column": "ProductCategoryID"
+  },
+  {
+   "table": "ProductModelProductDescription",
+   "column": "ProductModelID",
+   "ref_table": "ProductModel",
+   "ref_column": "ProductModelID"
+  },
+  {
+   "table": "ProductModelProductDescription",
+   "column": "ProductDescriptionID",
+   "ref_table": "ProductDescription",
+   "ref_column": "ProductDescriptionID"
+  },
+  {
+   "table": "SalesOrderDetail",
+   "column": "SalesOrderID",
+   "ref_table": "SalesOrderHeader",
+   "ref_column": "SalesOrderID"
+  },
+  {
+   "table": "SalesOrderHeader",
+   "column": "CustomerID",
+   "ref_table": "Customer",
+   "ref_column": "CustomerID"
+  },
+  {
+   "table": "SalesOrderHeader",
+   "column": "ShipToAddressID",
+   "ref_table": "Address",
+   "ref_column": "AddressID"
+  },
+  {
+   "table": "SalesOrderHeader",
+   "column": "BillToAddressID",
+   "ref_table": "Address",
+   "ref_column": "AddressID"
+  }
+ ]
+}
