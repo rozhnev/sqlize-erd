@@ -15,8 +15,9 @@ Interactive ER diagrams from a JSON database schema, in plain JavaScript and SVG
 
 ![Marketplace schema in dark theme](docs/images/marketplace-dark.png)
 
-> Status: not on npm yet. The first release (1.0.0) is coming; until then, build from source
-> (see [Development](#development)). The CDN and npm snippets below work after that release.
+> Status: version 0.9.0, not on npm yet. It is served from GitHub by jsDelivr:
+> `https://cdn.jsdelivr.net/gh/rozhnev/sqlize-erd@v0.9.0/dist/sqlize-erd.bundle.esm.js`
+> (also `sqlize-erd.min.js` and `sqlize-erd.css`). The npm snippets below work from 1.0.0.
 
 ## Quick start
 
