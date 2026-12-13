@@ -1,4 +1,4 @@
-// npm run dev: rebuilds dist/sqlize-erd.esm.js on every change in src/ and serves the repo
+// npm run dev: rebuilds dist/sqlize-erd.bundle.esm.js on every change in src/ and serves the repo
 // at http://localhost:5173/demo/ (localhost only).
 import { context } from 'esbuild';
 import { createServer } from 'node:http';
@@ -12,7 +12,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 
 const ctx = await context({
   entryPoints: ['src/index.js'], bundle: true, format: 'esm', target: 'es2020', sourcemap: true,
-  outfile: 'dist/sqlize-erd.esm.js', define: { __VERSION__: '"dev"' }, logLevel: 'info',
+  outfile: 'dist/sqlize-erd.bundle.esm.js', define: { __VERSION__: '"dev"' }, logLevel: 'info',
 });
 await ctx.watch();
 

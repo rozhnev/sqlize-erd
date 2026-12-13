@@ -6,13 +6,16 @@
   "main": "./dist/sqlize-erd.esm.js",
   "module": "./dist/sqlize-erd.esm.js",
   "exports": {
-    ".": "./dist/sqlize-erd.esm.js",
+    ".": {
+      "import": "./dist/sqlize-erd.esm.js",
+      "default": "./dist/sqlize-erd.esm.js"
+    },
+    "./bundle": "./dist/sqlize-erd.bundle.esm.js",
     "./css": "./dist/sqlize-erd.css",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "schema.json",
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
@@ -46,5 +49,10 @@
     "esbuild": "0.28.2",
     "eslint": "^10.0.0",
     "globals": "^17.0.0"
-  }
+  },
+  "unpkg": "./dist/sqlize-erd.min.js",
+  "jsdelivr": "./dist/sqlize-erd.min.js",
+  "sideEffects": [
+    "*.css"
+  ]
 }
