@@ -1,0 +1,62 @@
+/* sqlize-erd theme: every colour is a CSS variable so host pages can restyle the diagram. */
+.sqlize-erd {
+  --erd-bg: transparent;
+  --erd-paper: #ffffff; /* export background */
+  --erd-card: #ffffff;
+  --erd-card-border: #d0d7de;
+  --erd-header: #eef1f5;
+  --erd-header-text: #1f2328;
+  --erd-text: #1f2328;
+  --erd-muted: #6e7781;
+  --erd-edge: #8c959f;
+  --erd-accent: #0069e6;
+  --erd-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.sqlize-erd[data-theme="dark"] {
+  --erd-paper: #141414;
+  --erd-card: #1c1c1c;
+  --erd-card-border: #404040;
+  --erd-header: #262626;
+  --erd-header-text: #e6e6e6;
+  --erd-text: #e6e6e6;
+  --erd-muted: #9a9a9a;
+  --erd-edge: #6e6e6e;
+  --erd-accent: #6cb6ff;
+}
+
+.sqlize-erd { position: relative; background: var(--erd-bg); color: var(--erd-text); overflow: hidden; outline: none; }
+.sqlize-erd:focus-visible { box-shadow: inset 0 0 0 2px var(--erd-accent); }
+.sqlize-erd .erd-svg { display: block; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.sqlize-erd.erd-panning .erd-svg { cursor: grabbing; }
+.sqlize-erd .erd-table { cursor: move; }
+.sqlize-erd.erd-dragging .erd-svg, .sqlize-erd.erd-dragging .erd-table { cursor: grabbing; }
+.sqlize-erd .erd-card { fill: var(--erd-card); stroke: none; }
+.sqlize-erd .erd-outline { fill: none; stroke: var(--erd-card-border); }
+.sqlize-erd .erd-header { fill: var(--erd-header); }
+.sqlize-erd .erd-table-name { fill: var(--erd-header-text); }
+.sqlize-erd .erd-sep { stroke: var(--erd-card-border); stroke-opacity: 0.5; }
+.sqlize-erd .erd-col { fill: var(--erd-text); }
+.sqlize-erd .erd-col-pk { font-weight: bold; }
+.sqlize-erd .erd-type { fill: var(--erd-muted); }
+.sqlize-erd .erd-mark-pk { fill: var(--erd-accent); }
+.sqlize-erd .erd-mark-fk { fill: var(--erd-muted); }
+.sqlize-erd .erd-edge { fill: none; stroke: var(--erd-edge); stroke-width: 1.3; }
+.sqlize-erd .erd-arrowhead { fill: var(--erd-edge); }
+
+/* Highlight: the hovered or selected table, its keys and the tables they connect */
+.sqlize-erd .erd-table, .sqlize-erd .erd-edge { transition: opacity 0.15s; }
+.sqlize-erd.erd-focus .erd-table:not(.erd-on) { opacity: 0.3; }
+.sqlize-erd.erd-focus .erd-edge:not(.erd-on) { opacity: 0.12; }
+.sqlize-erd .erd-edge.erd-on { stroke: var(--erd-accent); stroke-width: 2; }
+.sqlize-erd .erd-arrowhead-on { fill: var(--erd-accent); }
+.sqlize-erd .erd-current .erd-outline { stroke: var(--erd-accent); stroke-width: 2; }
+
+/* Zoom buttons */
+.sqlize-erd .erd-controls { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+.sqlize-erd .erd-controls button {
+  width: 32px; height: 32px; padding: 0; border-radius: 6px; cursor: pointer;
+  font: 18px/1 var(--erd-font); color: var(--erd-text);
+  background: var(--erd-card); border: 1px solid var(--erd-card-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.sqlize-erd .erd-controls button:hover { border-color: var(--erd-accent); color: var(--erd-accent); }
